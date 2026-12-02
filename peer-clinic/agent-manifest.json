@@ -1,0 +1,32 @@
+{
+  "brand": "MedBridge Mobile Clinic (Peer Node)",
+  "networks": [
+    {
+      "name": "medbridge_clinic",
+      "front_man": "clinic_triage_agent",
+      "hocon": "./medbridge_clinic.network.json",
+      "description": "Peer community mobile clinic node providing real-time insulin cold-chain capacity, pediatric triage hours, and prescription refill coordination.",
+      "tags": [
+        "peer-node",
+        "medical-triage",
+        "social-good"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Leaf peer node; executes inside caller's browser using caller's active LLM router without receiving caller credentials."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  }
+}

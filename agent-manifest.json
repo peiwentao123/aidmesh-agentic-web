@@ -1,0 +1,93 @@
+{
+  "brand": "AidMesh Community Relief Coordinator",
+  "networks": [
+    {
+      "name": "aidmesh_relief",
+      "front_man": "relief_coordinator",
+      "hocon": "./aidmesh_relief.network.json",
+      "description": "Coordinate emergency shelters, accessibility & medical power beds, critical supply pledges, safety protocols, and peer medical clinic triage directly in the browser.",
+      "tags": [
+        "agentified-website",
+        "social-good",
+        "disaster-relief",
+        "mutual-aid",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "Which shelters have step-free access, backup medical power for a CPAP machine, and allow pets?",
+        "Show me a chart of current critical supply stock levels across all hubs.",
+        "Reserve 2 beds at Harbor Civic Center for a family needing medical power. Name: Maya Chen, contact: maya@example.org.",
+        "We have 40 liters of potable water and 10 solar power banks to pledge to the most urgent hub.",
+        "Check with our peer MedBridge Mobile Clinic about insulin cold-chain storage and pediatric triage hours."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Loads linked community peer relief nodes (such as MedBridge Mobile Clinic) in the visitor's browser only after explicit visitor consent, without forwarding private context or API keys."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "aidmesh_relief",
+    "front_man": "relief_coordinator",
+    "available": false,
+    "reason": "Static browser-first deployment; zero server required for disaster resilience."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "aidmesh_relief",
+        "front_man": "relief_coordinator",
+        "aliases": [
+          "aidmesh_relief",
+          "relief_coordinator"
+        ],
+        "url": "aidmesh_relief"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "medbridge_clinic",
+        "url": "./peer-clinic/medbridge_clinic",
+        "description": "Peer community mobile clinic network for insulin cold-chain and triage status."
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_mesh_state",
+      "search_shelters",
+      "search_supplies",
+      "get_safety_protocols",
+      "prefill_dispatch_form",
+      "reserve_shelter_bed",
+      "dispatch_supply_pledge",
+      "cancel_dispatch"
+    ]
+  }
+}

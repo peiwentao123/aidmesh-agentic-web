@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "aidmesh_relief": {
+      "medbridge_clinic": "./peer-clinic/medbridge_clinic"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MedBridge Mobile Clinic · Open Agentic Web Peer Node</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+      .peer-banner {
+        background: linear-gradient(135deg, #1e3a8a, #0f766e);
+        color: #fff;
+        padding: 1.75rem 0;
+      }
+      .peer-banner h1 { margin: 0.3rem 0 0.5rem; font-size: 1.65rem; }
+      .peer-banner p { margin: 0; color: rgba(255,255,255,0.88); max-width: 72ch; }
+      .peer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+      .stat-big {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #0f766e;
+        line-height: 1.1;
+      }
+      .privacy-box {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+        margin-top: 1.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <span class="brand-mark" style="background:#2563eb;">✚</span>
+          <div>
+            <a class="brand-title" href="./">MedBridge Mobile Clinic</a>
+            <span class="brand-sub">Standalone Open Agentic Web Peer Node · MVP 0.3</span>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="../">← Back to AidMesh Hub</a>
+          <a href="agent-manifest.json" target="_blank">agent-manifest.json</a>
+          <a href="medbridge_clinic.network.json" target="_blank">network.json</a>
+          <a href="links.json" target="_blank">links.json</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="peer-banner">
+      <div class="container">
+        <span class="badge badge-ok" style="background:rgba(255,255,255,0.2);color:#fff;">LIVE PEER AGENT NODE · STATION #2</span>
+        <h1>MedBridge Mobile Clinic — Riverfront Library Parking Lot</h1>
+        <p>
+          410 Cedar Ave · Open 07:00–22:00 daily (Pediatric Nurse Practitioner 08:00–18:00).
+          Published as an independent static Open Agentic Website that interoperates with AidMesh via
+          <code>nsdeploy-link/v1</code> without receiving resident PII or caller API keys.
+        </p>
+      </div>
+    </section>
+
+    <main class="container" style="padding: 1.5rem 1rem 2.5rem;">
+      <div class="peer-grid">
+        <article class="panel">
+          <h2>❄️ Insulin &amp; Biologics Cold-Chain</h2>
+          <div class="stat-big">14 / 16</div>
+          <p class="small-note">Solar-powered 2–8 °C personal cooler slots available. Free 72-hour tagged storage for insulin, biologics, and pediatric prescriptions.</p>
+        </article>
+        <article class="panel">
+          <h2>🔋 Oxygen &amp; CPAP Battery Swap</h2>
+          <div class="stat-big">6 / 8</div>
+          <p class="small-note">Charged medical-grade LiFePO4 battery bays ready for immediate swap. Bring your CPAP/oxygen cable adapter.</p>
+        </article>
+        <article class="panel">
+          <h2>🩺 Walk-In Triage &amp; Rx Bridge</h2>
+          <div class="stat-big">~15 min</div>
+          <p class="small-note">Wound care, tetanus boosters, pediatric fever checks, and 72-hour emergency prescription bridges. Life-threatening emergencies: call 911.</p>
+        </article>
+      </div>
+
+      <section class="privacy-box">
+        <h2 style="margin-top:0;">🔒 Cross-Site Privacy &amp; SLY_DATA Isolation</h2>
+        <p style="margin-bottom:0.6rem;">
+          When <strong>AidMesh</strong> consults this peer clinic node, only anonymized capability questions
+          (e.g. <em>"Do you have insulin cold-chain storage and pediatric triage open right now?"</em>) are exchanged.
+          Visitor names, phone numbers, medical histories, and API keys stay strictly inside the visitor's browser.
+        </p>
+        <div id="peer-check" class="muted" style="font-size:0.86rem;">Verifying peer manifest…</div>
+      </section>
+    </main>
+
+    <script type="module">
+      const out = document.getElementById("peer-check");
+      try {
+        const m = await (await fetch("./agent-manifest.json")).json();
+        const n = await (await fetch(m.networks[0].hocon)).json();
+        out.innerHTML = `<span class="badge badge-ok">VERIFIED</span> Published network <code>${m.networks[0].name}</code> · front_man <code>${m.networks[0].front_man}</code> · ${n.tools.length} agent(s) · peer_policy: <code>${m.peer_policy.mode}</code>`;
+      } catch (e) {
+        out.textContent = "Manifest check failed: " + e;
+      }
+    </script>
+  </body>
+</html>

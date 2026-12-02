@@ -1,0 +1,11 @@
+{
+  "protocol": "nsdeploy-site/v1",
+  "manifest": "../../agent-manifest.json",
+  "links": "../../links.json",
+  "networks": [
+    {
+      "name": "aidmesh_relief",
+      "front_man": "relief_coordinator"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "AidMesh Community Relief Coordinator",
+  "description": "Open Agentic Web disaster relief & mutual-aid coordination network (shelter capacity, medical power, critical supplies, and peer clinic handoffs).",
+  "url": "./",
+  "version": "1.0.0",
+  "protocol": "worldwide-agentic-web-mvp-0.3",
+  "manifest": "./agent-manifest.json",
+  "capabilities": {
+    "streaming": true,
+    "multiAgent": true,
+    "peerComposition": true,
+    "cruseGenerativeUI": true,
+    "userConfirmedWrites": true
+  },
+  "skills": [
+    {
+      "id": "shelter_matching",
+      "name": "Emergency Shelter Matching & Bed Reservation",
+      "description": "Search accessible shelters with backup medical power and pet support, and reserve beds with user confirmation."
+    },
+    {
+      "id": "supply_logistics",
+      "name": "Critical Supply Inventory & Volunteer Dispatch",
+      "description": "Monitor water, insulin coolers, solar power banks, and formula stock levels and log confirmed volunteer pledges."
+    },
+    {
+      "id": "peer_clinic_handoff",
+      "name": "Consent-Gated Peer Medical Clinic Handoff",
+      "description": "Compose the peer MedBridge Mobile Clinic agent network in-browser with privacy/sly_data isolation."
+    }
+  ]
+}

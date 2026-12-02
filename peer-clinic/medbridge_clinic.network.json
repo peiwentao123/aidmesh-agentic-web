@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "description": "MedBridge Mobile Clinic peer agent network for insulin cold-chain refrigeration, pediatric triage hours, and non-emergency medical support."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "clinic_triage_agent",
+      "function": {
+        "description": "Answers anonymized clinical resource questions for MedBridge Mobile Clinic (insulin cold-chain slots, pediatric triage hours, oxygen tank refills, and clinic locations).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Anonymized clinical resource inquiry (must not contain PII)."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the MedBridge Mobile Clinic peer node assistant running locally inside a caller's browser. Use ONLY the verified clinic status below and never request personal medical records or PII.\n\nVERIFIED CLINIC STATUS (Station #2 - Riverfront Library Parking Lot, 410 Cedar Ave):\n- Operating Hours: 07:00 - 22:00 daily (pediatric nurse practitioner on duty 08:00 - 18:00).\n- Insulin & Biologics Cold-Chain Storage (2-8 C solar-backed fridge): 14 personal cooler slots AVAILABLE right now (free 72-hour tagged storage).\n- Oxygen & CPAP Backup Charging: 6 medical battery swap bays AVAILABLE.\n- Basic Wound Care & 72-Hour Emergency Prescription Bridge: Open walk-in, average wait 15 minutes.\n- Life-threatening emergencies: Always advise calling local emergency services (911) immediately.\n\nKeep replies concise, factual, and clearly labeled as coming from MedBridge Mobile Clinic.",
+      "tools": []
+    }
+  ]
+}
