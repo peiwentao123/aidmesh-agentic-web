@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AidMesh: Open Agentic Web disaster relief & mutual-aid coordination network running 100% in the browser.">
+    <title>AidMesh · Open Agentic Disaster Relief & Mutual-Aid Network</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/aidmesh-app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <span class="brand-mark">✚</span>
+          <div>
+            <a class="brand-title" href="index.html">AidMesh</a>
+            <span class="brand-sub">Open Agentic Relief Network · MVP 0.3</span>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Main navigation">
+          <a href="#sector-map">Live Map</a>
+          <a href="#shelters">Shelters</a>
+          <a href="#supplies">Supplies</a>
+          <a href="#dispatch-panel">Dispatch</a>
+          <a href="#assistant">Agent Co-Pilot</a>
+          <a href="peer-clinic/" target="_blank">Peer Clinic ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="alert-banner">
+      <div class="container alert-inner">
+        <span class="badge badge-low">ALERT: ORANGE</span>
+        <strong>Coastal Storm Surge &amp; Grid Outage — Sector 4</strong>
+        <span class="muted">Zero-Server Browser Mesh · Emergency: 911 · Radio: 162.550 MHz</span>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Decentralized · Zero-Backend · Open Agentic Web MVP 0.3</p>
+          <h1>Browser-native multi-agent coordination for community disaster relief.</h1>
+          <p class="lead">
+            Any local shelter, food bank, or mobile clinic can publish a static Open Agentic Website.
+            Residents and volunteers run a 4-agent Neuro SAN network + standalone peer clinic node directly
+            in their browser—with user-confirmed dispatches, offline persistence, and strict BYOK/privacy boundaries.
+          </p>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-val" id="kpi-beds">--</span>
+            <span class="kpi-label">Available Shelter Beds</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val kpi-crit" id="kpi-critical">--</span>
+            <span class="kpi-label">Critical Supply Shortages</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val" id="kpi-dispatches">--</span>
+            <span class="kpi-label">Confirmed Dispatches</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val">4 + 1</span>
+            <span class="kpi-label">Network Agents + Peer Node</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <div class="left-col">
+          <section id="sector-map" class="panel" aria-labelledby="map-h">
+            <div class="panel-head">
+              <h2 id="map-h">Sector 4 Live Relief Map</h2>
+              <div class="map-legend">
+                <span><i class="dot dot-open"></i>Open</span>
+                <span><i class="dot dot-low"></i>Nearly Full</span>
+                <span><i class="dot dot-peer"></i>Peer Clinic</span>
+                <span><i class="dot dot-flood"></i>Surge Zone</span>
+              </div>
+            </div>
+            <div id="sector-map-canvas" class="map-wrap"></div>
+            <div id="map-inspector" class="map-inspector">
+              Click any shelter or the <strong>MedBridge Peer Clinic</strong> node on the map to inspect live capacity, medical power, or reserve immediately.
+            </div>
+          </section>
+
+          <section id="shelters" class="panel" aria-labelledby="shelters-h">
+            <div class="panel-head">
+              <h2 id="shelters-h">Emergency Shelters</h2>
+              <div class="filter-bar">
+                <label><input type="checkbox" id="filter-stepFree"> ♿ Step-Free</label>
+                <label><input type="checkbox" id="filter-medicalPower"> ⚡ Medical Power</label>
+                <label><input type="checkbox" id="filter-petFriendly"> 🐾 Pet-Friendly</label>
+              </div>
+            </div>
+            <div id="shelter-list" class="shelter-grid"></div>
+          </section>
+
+          <section id="supplies" class="panel" aria-labelledby="supplies-h">
+            <div class="panel-head">
+              <h2 id="supplies-h">Critical Supply Inventory</h2>
+              <span class="muted">Updated live by manual UI &amp; confirmed agent actions</span>
+            </div>
+            <div id="supply-list" class="supply-list"></div>
+          </section>
+
+          <section id="dispatch-panel" class="panel" aria-labelledby="dispatch-h">
+            <div class="panel-head">
+              <h2 id="dispatch-h">Manual Reservation / Supply Pledge</h2>
+              <span class="muted">Shared state with <code>site-actions.js</code></span>
+            </div>
+            <form id="dispatch-form" class="dispatch-form">
+              <div class="form-row">
+                <label>Action Type
+                  <select id="dispatch-type">
+                    <option value="bed_reservation">Reserve Shelter Beds</option>
+                    <option value="supply_pledge">Pledge Relief Supplies</option>
+                  </select>
+                </label>
+                <label id="row-shelter">Shelter
+                  <select id="dispatch-shelter"></select>
+                </label>
+                <label id="row-supply" hidden>Supply Item
+                  <select id="dispatch-supply"></select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label><span id="qty-label">Party size (beds)</span>
+                  <input id="dispatch-qty" type="number" min="1" max="5000" value="2" required>
+                </label>
+                <label>Contact Name
+                  <input id="dispatch-name" type="text" placeholder="e.g. Maya Chen" required>
+                </label>
+                <label>Contact Info
+                  <input id="dispatch-contact" type="text" placeholder="phone or email" required>
+                </label>
+              </div>
+              <div id="row-flags" class="filter-bar">
+                <label><input type="checkbox" id="flag-medpower"> Needs Medical Power (CPAP/O₂)</label>
+                <label><input type="checkbox" id="flag-pets"> Bringing Pets</label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Confirm Dispatch</button>
+                <span id="dispatch-feedback" class="feedback" role="status"></span>
+              </div>
+            </form>
+
+            <div class="subhead-row">
+              <h3 class="subhead">Active Dispatch Ledger (Saved Offline)</h3>
+              <div class="subhead-btns">
+                <button id="btn-export-report" type="button" class="btn-ghost btn-sm">Export JSON</button>
+                <button id="btn-reset-demo" type="button" class="btn-ghost btn-sm">Reset Demo Data</button>
+              </div>
+            </div>
+            <div id="dispatch-list" class="dispatch-list"></div>
+          </section>
+
+          <section id="tool-sandbox" class="panel" aria-labelledby="sandbox-h">
+            <div class="panel-head">
+              <h2 id="sandbox-h">Zero-Key Tool Sandbox &amp; Privacy Audit Log</h2>
+              <span class="badge badge-ok">No API Key Required</span>
+            </div>
+            <p class="small-note">
+              Trigger the exact same <code>site-actions.js</code> tool handlers that the LLM invokes via
+              <code>website_*</code> tools—watch the map, KPIs, and privacy-bounded audit log update live:
+            </p>
+            <div class="sandbox-actions">
+              <button type="button" class="btn-ghost" data-sandbox-tool="search_shelters">1. Find CPAP + Pet Shelters</button>
+              <button type="button" class="btn-ghost" data-sandbox-tool="search_supplies">2. Query Critical Shortages</button>
+              <button type="button" class="btn-ghost" data-sandbox-tool="prefill_dispatch_form">3. Prefill Harbor Reservation</button>
+              <button type="button" class="btn-primary btn-sm" data-sandbox-tool="dispatch_supply_pledge">4. Pledge +40L Water Live</button>
+            </div>
+            <pre id="sandbox-output" class="sandbox-output">Click any action above to inspect the live Open Agentic Web tool call &amp; JSON response.</pre>
+            <h3 class="subhead" style="margin-top:0.9rem;">Live Action &amp; Privacy Audit Trail</h3>
+            <ul id="audit-log" class="audit-log"></ul>
+          </section>
+        </div>
+
+        <aside class="right-col">
+          <section id="assistant" class="panel assistant-panel" aria-labelledby="assistant-h">
+            <div class="panel-head">
+              <h2 id="assistant-h">AidMesh Agentic Co-Pilot</h2>
+              <span class="badge badge-ok">nsDeploy Runtime</span>
+            </div>
+            <p class="small-note">
+              Runs a 4-agent Neuro SAN graph (<code>relief_coordinator</code> → <code>shelter_navigator</code>,
+              <code>supply_matcher</code>, <code>clinic_triage_agent</code>) + standalone peer site
+              (<a href="peer-clinic/" target="_blank">MedBridge Mobile Clinic ↗</a>) directly in your browser.
+              Your key stays in your browser; irreversible dispatches require your confirmation.
+            </p>
+            <div class="prompt-chips" aria-label="One-click copyable demo prompts">
+              <span class="prompt-label">Click to copy demo prompt:</span>
+              <button type="button" class="prompt-chip" data-copy-prompt="Which shelters have step-free access, backup medical power for a CPAP machine, and allow pets?">♿ CPAP + Pets</button>
+              <button type="button" class="prompt-chip" data-copy-prompt="Show me a bar chart of current critical supply stock levels across all hubs.">📊 CRUSE Chart</button>
+              <button type="button" class="prompt-chip" data-copy-prompt="Reserve 2 beds at Harbor Civic Center for a family needing medical power. Name: Maya Chen, contact: maya@example.org.">🛏 Reserve Beds</button>
+              <button type="button" class="prompt-chip" data-copy-prompt="Check with MedBridge Mobile Clinic about insulin cold-chain storage and pediatric triage hours.">🏥 Peer Clinic</button>
+            </div>
+            <p id="assistant-status" class="status-pill" role="status">Booting Open Agentic Web runtime…</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-tools">
+                <div data-ns-slot="agents"></div>
+                <details class="assistant-settings">
+                  <summary>⚙ AI Model Settings (Mozilla Otari / BYOK)</summary>
+                  <div data-ns-slot="settings"></div>
+                </details>
+              </div>
+              <div data-ns-slot="chat"></div>
+            </div>
+          </section>
+
+          <section id="conformance" class="panel" aria-labelledby="conformance-h">
+            <div class="panel-head">
+              <h2 id="conformance-h">Open Agentic Web Inspector</h2>
+              <button id="btn-run-conformance" type="button" class="btn-ghost">Re-run Checks</button>
+            </div>
+            <p class="small-note">
+              Live self-verification of Open Agentic Web MVP 0.3 artifacts published by this static site:
+              <a href="agent-manifest.json" target="_blank">agent-manifest.json</a> ·
+              <a href="aidmesh_relief.network.json" target="_blank">aidmesh_relief.network.json</a> ·
+              <a href="links.json" target="_blank">links.json</a> ·
+              <a href="peer-clinic/agent-manifest.json" target="_blank">peer-clinic</a> ·
+              <a href=".well-known/agent-card.json" target="_blank">agent-card.json</a>
+            </p>
+            <div id="conformance-results"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>AidMesh</strong> · Open-Source (Apache-2.0) Submission for the
+        <a href="https://cognizant-agenticweb.devpost.com/" target="_blank">Open Agentic Web Challenge</a> ·
+        Built on Worldwide Agentic Web MVP Profile 0.3 &amp; nsDeploy Browser Runtime.
+      </div>
+    </footer>
+  </body>
+</html>
