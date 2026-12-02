@@ -26,10 +26,7 @@ jobs:
 
       - name: Fetch official Apache-2.0 nsDeploy runtime
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/cognizant-ai-labs/agentic-web.git _upstream
-          cd _upstream
-          git sparse-checkout set examples/guesthouse_agentified/runtime examples/guesthouse_agentified/bridge examples/guesthouse_agentified/chat-follow.js
-          cd ..
+          git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git _upstream
           cp -r _upstream/examples/guesthouse_agentified/runtime ./runtime
           cp -r _upstream/examples/guesthouse_agentified/bridge ./bridge
           cp _upstream/examples/guesthouse_agentified/chat-follow.js ./chat-follow.js
