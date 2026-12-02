@@ -1,0 +1,48 @@
+name: Deploy AidMesh to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AidMesh
+        uses: actions/checkout@v4
+
+      - name: Fetch official Apache-2.0 nsDeploy runtime
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/cognizant-ai-labs/agentic-web.git _upstream
+          cd _upstream
+          git sparse-checkout set examples/guesthouse_agentified/runtime examples/guesthouse_agentified/bridge examples/guesthouse_agentified/chat-follow.js
+          cd ..
+          cp -r _upstream/examples/guesthouse_agentified/runtime ./runtime
+          cp -r _upstream/examples/guesthouse_agentified/bridge ./bridge
+          cp _upstream/examples/guesthouse_agentified/chat-follow.js ./chat-follow.js
+          rm -rf _upstream .git .github
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
